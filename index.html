@@ -13,8 +13,23 @@
     <nav><a href="#members">Members</a><a href="#partners">Partners</a><a href="#schedule">Schedule</a><a href="#gallery">Gallery</a></nav>
         <main>
              <h2 id="schedule">Weekly schedule</h2><p>Sample times, Malaysia time (GMT+8)</p><table id="s"></table>
-            <h2 id="members">Members</h2><div class="grid" id="m"></div>
-            <h2 id="partners">Partnerships</h2><div class="grid" id="pt" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))"></div>
+           
+             <h2 id="members">Members</h2>
+<div id="tools">
+    <input type="search" id="search" placeholder="Search name" aria-label="Search members by name">
+    <button type="button" data-role="" aria-pressed="true">All</button>
+    <button type="button" data-role="dps" aria-pressed="false">DPS</button>
+    <button type="button" data-role="tank" aria-pressed="false">Tank</button>
+    <button type="button" data-role="healer" aria-pressed="false">Healer</button>
+</div>
+<div class="grid" id="m"></div>
+<p id="none" hidden>No members found.</p>
+
+            <h2 id="partners">Partnerships</h2>
+<input type="search" id="psearch" placeholder="Search partner name" aria-label="Search partnerships by name">
+<div class="grid" id="pt" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))"></div>
+<p id="pnone" hidden>No partnerships found.</p>
+
             <h2 id="gallery">Gallery</h2><div class="grid" id="g"></div>
         </main>
 <footer>

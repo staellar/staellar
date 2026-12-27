@@ -29,11 +29,12 @@ const schedule=[
 const gallery=[
     {title:"Guild group photo",image:"assets/images/IMG_5762.PNG",link:""},
     {title:"Boss fight highlights",image:"assets/images/IMG_5762.PNG",link:""},
-    {title:"Scenery and fashion shots",image:"assets/images/IMG_5762.PNG",link:""}
+    {title:"Scenery and fashion shots",image:"assets/images/IMG_5762.PNG",link:""},
+    {title:"Guild group photo",image:"assets/images/IMG_5762.PNG",link:""},
         ];
 /* duo: photo of the pair. a / b: each partner's name and solo photo. */
 const partners=[
- {duo:"assets/images/IMG_7887.JPG.jpeg",a:{name:"Member 1",photo:"assets/images/member1.jpg"},b:{name:"Member 2",photo:"assets/images/member2.jpg"}},
+ {duo:"assets/images/IMG_7887.JPG.jpeg",a:{name:"Blacky",photo:"assets/images/member1.jpg"},b:{name:"Sylūs",photo:"assets/images/member2.jpg"}},
  {duo:"",a:{name:"Member 3",photo:""},b:{name:"Member 4",photo:""}},
  {duo:"",a:{name:"Member 3",photo:""},b:{name:"Member 4",photo:""}},
  {duo:"",a:{name:"Member 3",photo:""},b:{name:"Member 4",photo:""}},
@@ -83,3 +84,53 @@ for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.
         updateHint();
     });
 
+(() => {
+    const search = document.getElementById('search');
+    const buttons = document.querySelectorAll('#tools button');
+    const list = document.getElementById('m');
+    let role = '';
+
+    function filter() {
+        const text = search.value.trim().toLowerCase();
+        let shown = 0;
+        list.querySelectorAll('.card').forEach(card => {
+            const name = card.querySelector('h3')?.textContent.toLowerCase() || '';
+            const job = card.querySelector('.body p')?.textContent.toLowerCase() || '';
+            card.hidden = !(name.includes(text) && job.includes(role));
+            card.classList.toggle('page', !card.hidden && shown % 6 === 0);
+            if (!card.hidden) shown++;
+        });
+        document.getElementById('none').hidden = shown > 0;
+        list.scrollTo(0, 0);
+        list.dispatchEvent(new Event('scroll'));
+    }
+
+    search.addEventListener('input', filter);
+    buttons.forEach(button => button.addEventListener('click', () => {
+        role = button.dataset.role;
+        buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
+        filter();
+    }));
+    filter();
+})();
+
+
+(() => {
+    const search = document.getElementById('psearch');
+    const list = document.getElementById('pt');
+
+    search.addEventListener('input', () => {
+        const text = search.value.trim().toLowerCase();
+        let shown = 0;
+        list.querySelectorAll(':scope > .card').forEach(card => {
+            const names = card.querySelector('h3')?.textContent.toLowerCase() || '';
+            card.hidden = !names.includes(text);
+            card.classList.toggle('page', !card.hidden && shown % 2 === 0);
+            if (!card.hidden) shown++;
+        });
+        document.getElementById('pnone').hidden = shown > 0;
+        list.scrollTo(0, 0);
+        list.dispatchEvent(new Event('scroll'));
+    });
+    search.dispatchEvent(new Event('input'));
+})();

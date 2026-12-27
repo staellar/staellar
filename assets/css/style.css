@@ -135,3 +135,26 @@ footer{text-align:center;padding:3rem 1rem}
     -webkit-mask-image:linear-gradient(#000 80%,transparent);
     mask-image:linear-gradient(#000 80%,transparent);
 }
+
+
+#tools{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+#tools input,#tools button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--cy);padding:.4rem .9rem}
+#tools input{flex:1;min-width:12rem}
+#tools button{cursor:pointer}
+#tools button[aria-pressed="true"]{background:var(--cy);color:var(--bg)}
+#m .card[hidden]{display:none}
+
+/* keeps iPad swiping right after filtering */
+@media(min-width:601px) and (max-width:1366px) and (pointer:coarse){
+    #m .card:nth-child(n){scroll-snap-align:none}
+    #m .card.page{scroll-snap-align:start}
+}
+
+
+#psearch{display:block;width:100%;margin-bottom:1rem;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--cy);padding:.4rem .9rem}
+#pt > .card[hidden]{display:none}
+
+@media(min-width:601px) and (max-width:1366px) and (pointer:coarse){
+    #pt > .card:nth-child(n){scroll-snap-align:none}
+    #pt > .card.page{scroll-snap-align:start}
+}
