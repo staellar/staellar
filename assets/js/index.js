@@ -1,20 +1,28 @@
 
 /* EDIT HERE. photo / image: a data: URI of the picture. link: video URL. */
 const members=[
- {name:"Blacky",role:"Guild leader · DPS",weapons:"Trialedge Spear + Peakwane Spear",photo:""},
+ {name:"Blacky",role:"Guild leader · DPS",weapons:"Trialedge Spear + Peakwane Spear",photo:"assets/images/paan.jpg"},
  {name:"Sylūs",role:"Vice Master . DPS ",weapons:"Strategic Sword + Heavenquaker Spear",photo:"assets/images/Izzy.PNG"},
  {name:"Seirén",role:"Healer",weapons:"Panacea Fan + Soulshade Umbrella",photo:"assets/images/seiren.jpg"},
  {name:"Qolin",role:"DPS",weapons:"Nameless sword + Nameless spear",photo:"assets/images/Qolin.png"},
   {name:"LönëScälë",role:"DPS",weapons:"Nameless Sword + Nameless Spear",photo:"assets/images/furo.png"},
+    {name:"naddyx",role:"DPS",weapons:"Nameless sword + Nameless spear",photo:"assets/images/nad.jpg"},
+    {name:"BedulTheGreat",role:"DPS",weapons:"Snowparting Blade + Phalanxbane Blade",photo:"assets/images/muaz.png"},
+    {name:"Ayoiiiichan",role:"DPS + Healer",weapons:"Snowparting blade + phalanxbane blade",photo:"assets/images/ayoi.png"},
+    {name:"ZENxu",role:"DPS",weapons:"Infernal Twinblades + Mortal Rope Dart",photo:""},
  {name:"RisSukaTouch",role:"DPS",weapons:"Snowparting blade + phalanxbane blade",photo:"assets/images/Ris.png"},
  {name:"Snõwy",role:"Tank",weapons:"Mo blade + Stormbreaker spear",photo:"assets/images/Snow.png"},
   {name:"Kimdkja",role:"DPS",weapons:"Strategic Sword + Heavenquaker Spear",photo:"assets/images/kim.png"},
- {name:"Member 9",role:"DPS",weapons:"Infernal Twinblades + Mortal Rope Dart",photo:""},
-  {name:"Member 10",role:"Healer",weapons:"Panacea Fan + Soulshade Umbrella",photo:""},
- {name:"Member 11",role:"Tank",weapons:"Thundercry Blade + Stormbreaker Spear",photo:""},
- {name:"Member 12",role:"DPS",weapons:"Infernal Twinblades + Mortal Rope Dart",photo:""},
-  {name:"Member 13",role:"Tank",weapons:"Thundercry Blade + Stormbreaker Spear",photo:""},
- {name:"Member 14",role:"DPS",weapons:"Infernal Twinblades + Mortal Rope Dart",photo:""}
+ {name:"ariaul",role:"Healer + DPS",weapons:"Panacea Fan + Soulshade Umbrella",photo:"assets/images/ariaul.jpg"},
+  {name:"Lily花",role:"DPS",weapons:"Heavenwill Gauntlets + Skygrasp Rope Dart",photo:"assets/images/lily.jpg"},
+  {name:"Nilam",role:"DPS",weapons:"Nameless Sword + Strategic Sword",photo:"assets/images/nilam.png"},
+ {name:"PanglimaHitamEX",role:"DPS",weapons:"Snowparting Blade + Phalanxbane Blade",photo:"assets/images/panglima.png"},
+ {name:"NoctisBlade",role:"DPS",weapons:"Heavenwill Gauntlets + Skygrasp Rope Dart",photo:"assets/images/noctis.jpg"},
+  {name:"Zuzureen",role:"DPS",weapons:"Vernal umbrella + Inkwell fan",photo:"assets/images/zuzu.png"},
+  {name:"CLouD竜",role:"DPS",weapons:"Snowparting Blade + Phalanxbane Blade",photo:"assets/images/cloud.jpg"},
+  {name:"Iryaaaa",role:"DPS",weapons:"Snowparting Blade + Phalanxbane Blade",photo:"assets/images/irya.jpg"},
+  {name:"mochimin",role:"Healer",weapons:"Panacea Fan + Soulshade Umbrella",photo:"assets/images/mochimin.png"},
+  {name:"nurshah",role:"DPS",weapons:"Thundercry Blade + Stormbreaker Spear",photo:""}
 ];
 const schedule=[
 ["Monday","8:30 PM · Guild Party\n9:00 PM · Hero Realm / Guild Hero Realm\n9:00 PM · Breaking Army"],
@@ -34,8 +42,8 @@ const gallery=[
         ];
 /* duo: photo of the pair. a / b: each partner's name and solo photo. */
 const partners=[
- {duo:"assets/images/IMG_7887.JPG.jpeg",a:{name:"Blacky",photo:"assets/images/member1.jpg"},b:{name:"Sylūs",photo:"assets/images/member2.jpg"}},
- {duo:"",a:{name:"Member 3",photo:""},b:{name:"Member 4",photo:""}},
+ {duo:"assets/images/1 (12).png",a:{name:"Blacky",photo:"assets/images/member1.jpg"},b:{name:"Sylūs",photo:"assets/images/member2.jpg"}},
+ {duo:"assets/images/renfin.jpg",a:{name:"Member 3",photo:""},b:{name:"Member 4",photo:""}},
  {duo:"",a:{name:"Member 3",photo:""},b:{name:"Member 4",photo:""}},
  {duo:"",a:{name:"Member 3",photo:""},b:{name:"Member 4",photo:""}},
  {duo:"",a:{name:"Member 3",photo:""},b:{name:"Member 4",photo:""}}
@@ -143,6 +151,21 @@ for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.
         ["Sylus", 4, 12],
         ["Blacky", 4, 16],
         ["Seirén", 7, 18],
+        ["Nilam", 11, 21],
+        ["Zuzureen", 1, 23],
+        ["Qolin", 1, 23],
+        ["Snowy", 6, 11],
+        ["LönëScälë", 11, 10],
+        ["Lily花", 3, 20],
+        ["Kimdkja", 10, 31],
+        ["Ayoiiiichan", 6, 6],
+        ["Ariaul", 11, 6],
+        ["Iryaaaa", 11, 8],
+        ["ZENxu", 3, 5],
+        ["maiera", 3, 4],
+        ["BedulTheGreat", 8, 1],
+        ["CLouD", 7, 13],
+        ["naddyx", 5, 10],
         ["RisSukaTouch", 4, 30]
     ];
     const $ = id => document.getElementById(id);
@@ -189,4 +212,64 @@ for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.
     $('prev').onclick = () => { view.setMonth(view.getMonth() - 1); draw(); };
     $('next').onclick = () => { view.setMonth(view.getMonth() + 1); draw(); };
     draw();
+})();
+
+
+    const copyBtn = document.getElementById('copy');
+    copyBtn.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(document.getElementById('guildno').textContent);
+            copyBtn.textContent = 'Copied!';
+        } catch {
+            copyBtn.textContent = 'Select the number to copy';
+        }
+        setTimeout(() => copyBtn.textContent = 'Copy', 2000);
+    });
+
+
+
+   (() => {
+    const services = [
+        {name: "Finn", offer: "Upgrade · Weapon Build", info: "Price and available times here", discord: "username1",
+         posters: ["assets/images/finservice.jpg"]},
+        {name: "Member 2", offer: "Weapon builds", info: "Price and available times here", discord: "username2",
+         posters: ["assets/images/zen (1).jpg", "assets/images/zen (2).jpg","assets/images/zen (3).jpg"]}
+    ];
+    const make = (parent, tag, text = '', cls = '') => {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        el.className = cls;
+        parent.append(el);
+        return el;
+    };
+    services.forEach(s => {
+        const card = make(document.getElementById('sv'), 'div', '', 'card');
+        const slider = make(card, 'div', '', 'slider');
+        const link = make(slider, 'a', '', 'pic');
+        link.target = '_blank';
+        const img = make(link, 'img');
+        const count = s.posters.length;
+        let i = 0, counter;
+        const show = n => {
+            i = (n + count) % count;
+            img.src = link.href = s.posters[i];
+            img.alt = `${s.name} service poster ${i + 1}`;
+            if (counter) counter.textContent = `${i + 1} / ${count}`;
+        };
+        if (count > 1) {
+            [['‹', -1, 'prev', 'Previous photo'], ['›', 1, 'next', 'Next photo']].forEach(([arrow, step, cls, label]) => {
+                const button = make(slider, 'button', arrow, cls);
+                button.type = 'button';
+                button.ariaLabel = label;
+                button.onclick = () => show(i + step);
+            });
+            counter = make(slider, 'span', '', 'count');
+        }
+        show(0);
+        const body = make(card, 'div', '', 'body');
+        make(body, 'h3', s.name);
+        make(body, 'p', s.offer);
+        make(body, 'div', s.info);
+        make(body, 'div', 'Discord: ' + s.discord);
+    });
 })();
