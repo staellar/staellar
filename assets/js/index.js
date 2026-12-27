@@ -1,7 +1,7 @@
 
 /* EDIT HERE. photo / image: a data: URI of the picture. link: video URL. */
 const members=[
- {name:"Member 1",role:"Guild leader · DPS",weapons:"Nameless Sword + Nameless Spear",photo:"/assets/images/1 (5).JPG"},
+ {name:"Member 1",role:"Guild leader · DPS",weapons:"Nameless Sword + Nameless Spear",photo:"assets/images/1 (5).JPG"},
  {name:"Member 2",role:"Healer",weapons:"Panacea Fan + Soulshade Umbrella",photo:""},
  {name:"Member 3",role:"Tank",weapons:"Thundercry Blade + Stormbreaker Spear",photo:""},
  {name:"Member 4",role:"DPS",weapons:"Infernal Twinblades + Mortal Rope Dart",photo:""}
@@ -15,13 +15,13 @@ const schedule=[["Monday","Free play"],["Tuesday","9:00 PM · Dungeon runs"],
 ];
 
 const gallery=[
-    {title:"Guild group photo",image:"/assets/images/IMG_5762.PNG",link:""},
-    {title:"Boss fight highlights",image:"/assets/images/IMG_5762.PNG",link:""},
-    {title:"Scenery and fashion shots",image:"/assets/images/IMG_5762.PNG",link:""}
+    {title:"Guild group photo",image:"assets/images/IMG_5762.PNG",link:""},
+    {title:"Boss fight highlights",image:"assets/images/IMG_5762.PNG",link:""},
+    {title:"Scenery and fashion shots",image:"assets/images/IMG_5762.PNG",link:""}
         ];
 /* duo: photo of the pair. a / b: each partner's name and solo photo. */
 const partners=[
- {duo:"/assets/images/IMG_7887.JPG.jpeg",a:{name:"Member 1",photo:"/assets/images/member1.jpg"},b:{name:"Member 2",photo:"/assets/images/member2.jpg"}},
+ {duo:"assets/images/IMG_7887.JPG.jpeg",a:{name:"Member 1",photo:"assets/images/member1.jpg"},b:{name:"Member 2",photo:"assets/images/member2.jpg"}},
  {duo:"",a:{name:"Member 3",photo:""},b:{name:"Member 4",photo:""}}
 ];
 
