@@ -4,7 +4,17 @@ const members=[
  {name:"Member 1",role:"Guild leader · DPS",weapons:"Nameless Sword + Nameless Spear",photo:"assets/images/1 (5).JPG"},
  {name:"Member 2",role:"Healer",weapons:"Panacea Fan + Soulshade Umbrella",photo:""},
  {name:"Member 3",role:"Tank",weapons:"Thundercry Blade + Stormbreaker Spear",photo:""},
- {name:"Member 4",role:"DPS",weapons:"Infernal Twinblades + Mortal Rope Dart",photo:""}
+ {name:"Member 4",role:"DPS",weapons:"Infernal Twinblades + Mortal Rope Dart",photo:""},
+  {name:"Member 5",role:"Healer",weapons:"Panacea Fan + Soulshade Umbrella",photo:""},
+ {name:"Member 6",role:"Tank",weapons:"Thundercry Blade + Stormbreaker Spear",photo:""},
+ {name:"Member 7",role:"DPS",weapons:"Infernal Twinblades + Mortal Rope Dart",photo:""},
+  {name:"Member 8",role:"Tank",weapons:"Thundercry Blade + Stormbreaker Spear",photo:""},
+ {name:"Member 9",role:"DPS",weapons:"Infernal Twinblades + Mortal Rope Dart",photo:""},
+  {name:"Member 10",role:"Healer",weapons:"Panacea Fan + Soulshade Umbrella",photo:""},
+ {name:"Member 11",role:"Tank",weapons:"Thundercry Blade + Stormbreaker Spear",photo:""},
+ {name:"Member 12",role:"DPS",weapons:"Infernal Twinblades + Mortal Rope Dart",photo:""},
+  {name:"Member 13",role:"Tank",weapons:"Thundercry Blade + Stormbreaker Spear",photo:""},
+ {name:"Member 14",role:"DPS",weapons:"Infernal Twinblades + Mortal Rope Dart",photo:""}
 ];
 const schedule=[["Monday","Free play"],["Tuesday","9:00 PM · Dungeon runs"],
 ["Wednesday","9:00 PM · Boss hunting"],
@@ -22,7 +32,11 @@ const gallery=[
 /* duo: photo of the pair. a / b: each partner's name and solo photo. */
 const partners=[
  {duo:"assets/images/IMG_7887.JPG.jpeg",a:{name:"Member 1",photo:"assets/images/member1.jpg"},b:{name:"Member 2",photo:"assets/images/member2.jpg"}},
+ {duo:"",a:{name:"Member 3",photo:""},b:{name:"Member 4",photo:""}},
+ {duo:"",a:{name:"Member 3",photo:""},b:{name:"Member 4",photo:""}},
+ {duo:"",a:{name:"Member 3",photo:""},b:{name:"Member 4",photo:""}},
  {duo:"",a:{name:"Member 3",photo:""},b:{name:"Member 4",photo:""}}
+
 ];
 
 const esc=t=>String(t).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");

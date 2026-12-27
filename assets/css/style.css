@@ -66,3 +66,30 @@ footer{text-align:center;padding:3rem 1rem}
 @media(max-width:600px){
     .logo{aspect-ratio:1/1}
 }
+
+/* iPad swipe */
+@media(min-width:601px) and (max-width:1366px) and (pointer:coarse){
+    #m,#pt,#g{
+        grid-template-columns:none !important;
+        grid-auto-flow:column;
+        overflow-x:auto;
+        scroll-snap-type:x mandatory;
+        overscroll-behavior-x:contain;
+        padding-bottom:.5rem;
+    }
+    /* Members: 3 across x 2 down = 6 */
+    #m{
+        grid-template-rows:repeat(2,auto);
+        grid-auto-columns:calc((100% - 2rem)/3);
+    }
+    #m .card:nth-child(6n+1){scroll-snap-align:start}
+
+    /* Partners: 2 per swipe */
+    #pt{grid-auto-columns:calc((100% - 1rem)/2)}
+    #pt .card:nth-child(2n+1){scroll-snap-align:start}
+
+    /* Gallery: 1 per swipe */
+    #g{grid-auto-columns:100%}
+    #g .card{scroll-snap-align:start}
+    #g .card:first-child{grid-column:auto}
+}
