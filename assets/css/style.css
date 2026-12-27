@@ -158,3 +158,20 @@ footer{text-align:center;padding:3rem 1rem}
     #pt > .card:nth-child(n){scroll-snap-align:none}
     #pt > .card.page{scroll-snap-align:start}
 }
+
+.social{display:flex;justify-content:center;gap:1rem;margin-top:1rem}
+.social a{display:block;border-radius:50%;transition:transform .2s}
+.social a:hover,.social a:focus-visible{transform:scale(1.12)}
+.social img{display:block;width:48px;height:48px;border-radius:50%}
+
+/* //birthday calendar */
+#cal{background:var(--card);border:1px solid var(--line);padding:1rem;max-width:32rem;margin:auto}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem}
+.cal-head button{font:inherit;color:var(--accent);background:none;border:1px solid var(--cy);padding:.2rem .8rem;cursor:pointer}
+#days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+#days b{color:var(--accent);font-size:.8rem}
+#days span{min-height:3rem;padding:.2rem}
+#days small{display:block}
+#days .bday{background:#c9a86633;border:1px solid var(--cy)}
+#days .today{outline:2px solid #b9c4ee}
+#blist{list-style:none;padding:0;margin:1rem 0 0}

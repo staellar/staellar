@@ -8,7 +8,7 @@ const members=[
   {name:"LönëScälë",role:"DPS",weapons:"Nameless Sword + Nameless Spear",photo:"assets/images/furo.png"},
  {name:"RisSukaTouch",role:"DPS",weapons:"Snowparting blade + phalanxbane blade",photo:"assets/images/Ris.png"},
  {name:"Snõwy",role:"Tank",weapons:"Mo blade + Stormbreaker spear",photo:"assets/images/Snow.png"},
-  {name:"Member 8",role:"Tank",weapons:"Thundercry Blade + Stormbreaker Spear",photo:""},
+  {name:"Kimdkja",role:"DPS",weapons:"Strategic Sword + Heavenquaker Spear",photo:"assets/images/kim.png"},
  {name:"Member 9",role:"DPS",weapons:"Infernal Twinblades + Mortal Rope Dart",photo:""},
   {name:"Member 10",role:"Healer",weapons:"Panacea Fan + Soulshade Umbrella",photo:""},
  {name:"Member 11",role:"Tank",weapons:"Thundercry Blade + Stormbreaker Spear",photo:""},
@@ -133,4 +133,60 @@ for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.
         list.dispatchEvent(new Event('scroll'));
     });
     search.dispatchEvent(new Event('input'));
+})();
+
+
+
+(() => {
+    // [name, month, day] - put your members here
+    const birthdays = [
+        ["Sylus", 4, 12],
+        ["Blacky", 4, 16],
+        ["Seirén", 7, 18],
+        ["RisSukaTouch", 4, 30]
+    ];
+    const $ = id => document.getElementById(id);
+    const today = new Date();
+    let view = new Date(today.getFullYear(), today.getMonth(), 1);
+
+    function add(parent, tag, text, cls = '') {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        el.className = cls;
+        parent.append(el);
+        return el;
+    }
+
+    function draw() {
+        const y = view.getFullYear(), m = view.getMonth();
+        const total = new Date(y, m + 1, 0).getDate();
+        const list = birthdays
+            .filter(b => b[1] === m + 1)
+            .map(([name, , d]) => [name, Math.min(d, total)])
+            .sort((a, b) => a[1] - b[1]);
+
+        $('month').textContent = view.toLocaleString('en', {month: 'long', year: 'numeric'});
+        $('days').replaceChildren();
+        $('blist').replaceChildren();
+        ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(d => add($('days'), 'b', d));
+        for (let i = 0; i < view.getDay(); i++) add($('days'), 'span', '');
+
+        for (let d = 1; d <= total; d++) {
+            const cell = add($('days'), 'span', d);
+            const names = list.filter(b => b[1] === d).map(b => b[0]);
+            if (names.length) {
+                cell.classList.add('bday');
+                cell.title = names.join(', ');
+                add(cell, 'small', '🎂');
+            }
+            if (new Date(y, m, d).toDateString() === today.toDateString()) cell.classList.add('today');
+        }
+
+        list.forEach(([name, d]) => add($('blist'), 'li', `🎂 ${d} · ${name}`));
+        if (!list.length) add($('blist'), 'li', 'No birthdays this month.');
+    }
+
+    $('prev').onclick = () => { view.setMonth(view.getMonth() - 1); draw(); };
+    $('next').onclick = () => { view.setMonth(view.getMonth() + 1); draw(); };
+    draw();
 })();

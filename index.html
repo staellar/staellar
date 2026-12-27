@@ -10,7 +10,7 @@
     </head>
 <body>
     <header><h1><img class="logo" src="assets/images/banner.png" alt="Stællar Abyss, Where Winds Meet guild logo"></h1></header>
-    <nav><a href="#members">Members</a><a href="#partners">Partners</a><a href="#schedule">Schedule</a><a href="#gallery">Gallery</a></nav>
+    <nav><a href="#members">Members</a><a href="#birthdays">Birthdays</a><a href="#partners">Partners</a><a href="#schedule">Schedule</a><a href="#gallery">Gallery</a></nav>
         <main>
              <h2 id="schedule">Weekly schedule</h2><p>Sample times, Malaysia time (GMT+8)</p><table id="s"></table>
            
@@ -25,6 +25,17 @@
 <div class="grid" id="m"></div>
 <p id="none" hidden>No members found.</p>
 
+<h2 id="birthdays">Birthdays</h2>
+<div id="cal">
+    <div class="cal-head">
+        <button type="button" id="prev" aria-label="Previous month">‹</button>
+        <h3 id="month"></h3>
+        <button type="button" id="next" aria-label="Next month">›</button>
+    </div>
+    <div id="days"></div>
+    <ul id="blist"></ul>
+</div>
+
             <h2 id="partners">Partnerships</h2>
 <input type="search" id="psearch" placeholder="Search partner name" aria-label="Search partnerships by name">
 <div class="grid" id="pt" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))"></div>
@@ -34,6 +45,14 @@
         </main>
 <footer>
     <p>See you in the jianghu.</p>
+<p class="social">
+    <a href="https://discord.gg/zmbjbXHUp" target="_blank" rel="noopener">
+        <img src="assets/images/discord.png" alt="Discord">
+    </a>
+    <a href="https://www.tiktok.com/@YOUR-USERNAME" target="_blank" rel="noopener">
+        <img src="assets/images/tiktok.png" alt="TikTok">
+    </a>
+</p>
 </footer>
 <script src="assets/js/index.js"></script>
 </body>
