@@ -22,6 +22,7 @@ nav a:hover,nav a:focus-visible{background:var(--cy);color:var(--bg)}
 table{width:100%;border-collapse:collapse;background:var(--card)}
 td{padding:.7rem;border-bottom:1px solid var(--line);vertical-align:top}
 td b{color:var(--accent);font-size:.85rem}
+#s td{white-space:pre-line}
 footer{text-align:center;padding:3rem 1rem}
 .petal{position:absolute;top:-20px;width:12px;height:8px;border-radius:100% 0;background:#c3b2e8;opacity:.8;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(-120px,110vh) rotate(540deg)}}
@@ -92,4 +93,45 @@ footer{text-align:center;padding:3rem 1rem}
     #g{grid-auto-columns:100%}
     #g .card{scroll-snap-align:start}
     #g .card:first-child{grid-column:auto}
+}
+
+/* PC: members show 2 rows, scroll inside */
+/* PC: members show 2 rows, scroll inside */
+@media(min-width:601px) and (pointer:fine){
+    #m{
+        grid-auto-rows:max-content;
+        max-height:58rem;
+        overflow-y:auto;
+        padding-right:.5rem;
+    }
+}
+
+/* PC: 4 members per row */
+@media(min-width:900px) and (pointer:fine){
+    #m{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* Hide scrollbars, scrolling still works */
+#m,#pt,#g{scrollbar-width:none}
+#m::-webkit-scrollbar,#pt::-webkit-scrollbar,#g::-webkit-scrollbar{display:none}
+
+#m.more{
+    -webkit-mask-image:linear-gradient(#000 80%,transparent);
+    mask-image:linear-gradient(#000 80%,transparent);
+}
+.hint{text-align:center;color:var(--accent);margin-top:.5rem}
+
+
+/* PC: partners 2 per row, scroll inside */
+@media(min-width:601px) and (pointer:fine){
+    #pt{
+        grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+        grid-auto-rows:max-content;
+        max-height:50rem;
+        overflow-y:auto;
+    }
+}
+#pt.more{
+    -webkit-mask-image:linear-gradient(#000 80%,transparent);
+    mask-image:linear-gradient(#000 80%,transparent);
 }

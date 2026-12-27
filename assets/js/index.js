@@ -1,13 +1,13 @@
 
 /* EDIT HERE. photo / image: a data: URI of the picture. link: video URL. */
 const members=[
- {name:"Member 1",role:"Guild leader · DPS",weapons:"Nameless Sword + Nameless Spear",photo:"assets/images/1 (5).JPG"},
- {name:"Member 2",role:"Healer",weapons:"Panacea Fan + Soulshade Umbrella",photo:""},
- {name:"Member 3",role:"Tank",weapons:"Thundercry Blade + Stormbreaker Spear",photo:""},
- {name:"Member 4",role:"DPS",weapons:"Infernal Twinblades + Mortal Rope Dart",photo:""},
-  {name:"Member 5",role:"Healer",weapons:"Panacea Fan + Soulshade Umbrella",photo:""},
- {name:"Member 6",role:"Tank",weapons:"Thundercry Blade + Stormbreaker Spear",photo:""},
- {name:"Member 7",role:"DPS",weapons:"Infernal Twinblades + Mortal Rope Dart",photo:""},
+ {name:"Blacky",role:"Guild leader · DPS",weapons:"Trialedge Spear + Peakwane Spear",photo:""},
+ {name:"Sylūs",role:"Vice Master . DPS ",weapons:"Strategic Sword + Heavenquaker Spear",photo:"assets/images/Izzy.PNG"},
+ {name:"Seirén",role:"Healer",weapons:"Panacea Fan + Soulshade Umbrella",photo:"assets/images/seiren.jpg"},
+ {name:"Qolin",role:"DPS",weapons:"Nameless sword + Nameless spear",photo:"assets/images/Qolin.png"},
+  {name:"LönëScälë",role:"DPS",weapons:"Nameless Sword + Nameless Spear",photo:"assets/images/furo.png"},
+ {name:"RisSukaTouch",role:"DPS",weapons:"Snowparting blade + phalanxbane blade",photo:"assets/images/Ris.png"},
+ {name:"Snõwy",role:"Tank",weapons:"Mo blade + Stormbreaker spear",photo:"assets/images/Snow.png"},
   {name:"Member 8",role:"Tank",weapons:"Thundercry Blade + Stormbreaker Spear",photo:""},
  {name:"Member 9",role:"DPS",weapons:"Infernal Twinblades + Mortal Rope Dart",photo:""},
   {name:"Member 10",role:"Healer",weapons:"Panacea Fan + Soulshade Umbrella",photo:""},
@@ -16,12 +16,14 @@ const members=[
   {name:"Member 13",role:"Tank",weapons:"Thundercry Blade + Stormbreaker Spear",photo:""},
  {name:"Member 14",role:"DPS",weapons:"Infernal Twinblades + Mortal Rope Dart",photo:""}
 ];
-const schedule=[["Monday","Free play"],["Tuesday","9:00 PM · Dungeon runs"],
-["Wednesday","9:00 PM · Boss hunting"],
-["Thursday","Free play"],
-["Friday","10:00 PM · Raid night"],
-["Saturday","9:00 PM · Guild war / PvP"],
-["Sunday","8:00 PM · Group photo and hangout"]
+const schedule=[
+["Monday","8:30 PM · Guild Party\n9:00 PM · Hero Realm / Guild Hero Realm\n9:00 PM · Breaking Army"],
+["Tuesday","8:30 PM · Guild Party\n9:00 PM · Exploration maybe"],
+["Wednesday","8:30 PM · Guild Party\n9:00 PM · Hero Realm / Guild Hero Realm"],
+["Thursday","8:30 PM · Guild Party\n9:00 PM · Free play"],
+["Friday","8:30 PM · Guild Party\n9:00 PM · Breaking Army"],
+["Saturday","8:30 PM · Guild war / Showdown\n9:00 PM · Guild Party"],
+["Sunday","8:30 PM · Guild war / Showdown\n9:00 PM · Guild Party"]
 ];
 
 const gallery=[
@@ -46,3 +48,38 @@ pt.innerHTML=partners.map(x=>`<article class="card">${pic(x.duo,x.a.name+" and "
 s.innerHTML=schedule.map(r=>`<tr><td><b>${r[0]}</b></td><td>${esc(r[1])}</td></tr>`).join("");
 g.innerHTML=gallery.map(x=>`<article class="card">${pic(x.image,x.title,"wide")}<div class="body">${esc(x.title)}${x.link?` <a href="${esc(x.link)}" target="_blank" rel="noopener">Watch video</a>`:""}</div></article>`).join("");
 for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.style.cssText=`left:${Math.random()*110}%;animation-duration:${7+Math.random()*7}s;animation-delay:-${Math.random()*14}s`;document.querySelector("header").append(p)}
+
+
+
+    // const box = document.getElementById('m');
+    // const hint = document.createElement('p');
+    // hint.className = 'hint';
+    // hint.textContent = 'Scroll for more ↓';
+    // box.after(hint);
+
+    // function updateHint() {
+    //     const more = box.scrollHeight - box.scrollTop - box.clientHeight > 20;
+    //     box.classList.toggle('more', more);
+    //     hint.hidden = !more;
+    // }
+    // box.addEventListener('scroll', updateHint);
+    // new ResizeObserver(updateHint).observe(box);
+    // updateHint();
+
+    ['m', 'pt'].forEach(id => {
+        const box = document.getElementById(id);
+        const hint = document.createElement('p');
+        hint.className = 'hint';
+        hint.textContent = 'Scroll for more ↓';
+        box.after(hint);
+
+        function updateHint() {
+            const more = box.scrollHeight - box.scrollTop - box.clientHeight > 20;
+            box.classList.toggle('more', more);
+            hint.hidden = !more;
+        }
+        box.addEventListener('scroll', updateHint);
+        new ResizeObserver(updateHint).observe(box);
+        updateHint();
+    });
+
