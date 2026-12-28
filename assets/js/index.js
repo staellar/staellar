@@ -373,3 +373,98 @@ for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.
     document.getElementById('bweek').textContent =
         `Booking for Week ${number} of ${show(monday, {month: 'long'})} (${show(monday, short)} to ${show(sunday, short)})`;
 })();
+
+
+// ----------- // GVG RECORDS // ----------- //
+(() => {
+    const URL_ = 'https://script.google.com/macros/s/AKfycbxiVl5iPgWe3TFNh7Xd2LSQqWCXTk7RGOp9sKpFg0YNj4NyhfGVY68OhkBQF8E86y-trg/exec';
+    const CATS = ['Attendance', 'MVP', 'Damage', 'Heal', 'Halftime'];
+    const $ = id => document.getElementById(id);
+    const make = (parent, tag, text = '') => {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        parent.append(el);
+        return el;
+    };
+    let password = '', rows = [], view = 'All';
+    $('gdate').value = new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10);
+
+    CATS.forEach(cat => {
+        const group = make($('gpick'), 'details');
+        make(group, 'summary', cat);
+        members.forEach(m => {
+            const label = make(group, 'label');
+            const box = make(label, 'input');
+            box.type = 'checkbox';
+            box.value = m.name;
+            box.dataset.cat = cat;
+            label.append(m.name);
+        });
+    });
+    const boxes = () => [...$('gpick').querySelectorAll('input')];
+
+    function fill() {
+        boxes().forEach(box => box.checked = rows.some(r =>
+            r[0] === 'D' + $('gdate').value && r[1] === box.dataset.cat && r[2] === box.value));
+    }
+
+    function draw() {
+        const year = 'D' + $('gdate').value.slice(0, 4);
+        const totals = {};
+        rows.filter(r => r[0].startsWith(year)).forEach(([, cat, name]) => {
+            totals[name] ??= {};
+            totals[name][cat] = (totals[name][cat] || 0) + 1;
+        });
+        const cols = view === 'All' ? CATS : [view];
+        const key = cols[0];
+        const list = Object.entries(totals)
+            .filter(([, t]) => view === 'All' || t[view])
+            .sort((a, b) => (b[1][key] || 0) - (a[1][key] || 0));
+        $('gtable').replaceChildren();
+        const head = make($('gtable'), 'tr');
+        ['Member', ...cols].forEach(c => make(head, 'th', c));
+        list.forEach(([name, t]) => {
+            const tr = make($('gtable'), 'tr');
+            make(tr, 'td', name);
+            cols.forEach(c => make(tr, 'td', t[c] || 0));
+        });
+    }
+
+    async function call(extra = {}) {
+        const data = await (await fetch(URL_, {method: 'POST', body: JSON.stringify({password, ...extra})})).json();
+        if (data.error) throw new Error(data.error);
+        rows = data.rows;
+    }
+
+    async function run(button, extra, done) {
+        button.disabled = true;
+        $('gmsg').textContent = 'Please wait...';
+        try {
+            await call(extra);
+            $('glogin').hidden = true;
+            $('gpanel').hidden = false;
+            fill();
+            draw();
+            $('gmsg').textContent = done;
+        } catch (error) {
+            $('gmsg').textContent = error.message;
+        }
+        button.disabled = false;
+    }
+
+    $('genter').onclick = () => {
+        password = $('gpass').value;
+        run($('genter'), {}, '');
+    };
+    $('gsave').onclick = () => {
+        if (!$('gdate').value) return $('gmsg').textContent = 'Choose a date.';
+        const entries = boxes().filter(b => b.checked).map(b => [b.dataset.cat, b.value]);
+        run($('gsave'), {date: $('gdate').value, entries}, 'Saved!');
+    };
+    $('gdate').onchange = () => { fill(); draw(); };
+    ['All', ...CATS].forEach(name => {
+        const button = make($('gfilter'), 'button', name);
+        button.type = 'button';
+        button.onclick = () => { view = name; draw(); };
+    });
+})();

@@ -218,3 +218,14 @@ footer{text-align:center;padding:3rem 1rem}
 #bform button{cursor:pointer}
 .slot{background:var(--card);border:1px solid var(--line);padding:1rem}
 .slot b{display:block;color:var(--accent);margin-top:.75rem}
+
+
+
+
+#glogin input,#glogin button,#gdate,#gsave,#gfilter button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--cy);padding:.4rem .9rem}
+#gpick{margin:1rem 0}
+#gpick summary{cursor:pointer;color:var(--accent);padding:.4rem 0}
+#gpick label{display:inline-flex;gap:.3rem;margin:0 1rem .5rem 0}
+#gfilter{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 1rem}
+#gtable{display:block;max-height:28rem;overflow:auto}
+#gtable th,#gtable td{padding:.6rem;text-align:left;border-bottom:1px solid var(--line)}
