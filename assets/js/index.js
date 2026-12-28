@@ -233,11 +233,11 @@ for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.
 
    (() => {
         const services = [
-        {name: "CLouD竜", offer: "Upgrade · Weapon Build", info: "Price and available times here", discord: "username1",
+        {name: "CLouD竜", offer: "Upgrade · Weapon Build", info: "Price and available times here", status: "Open",
          discordLink: "https://discord.com/users/1239944004364275803",
          tiktok: "https://www.tiktok.com/@finnn4447",
          posters: ["assets/img/finservice.webp"]},
-        {name: "ZENxu", offer: "Joki · Exploration", info: "Price and available times here", discord: "username2",
+        {name: "ZENxu", offer: "Joki · Exploration", info: "Price and available times here", status: "Open",
          discordLink: "https://discord.com/users/483264939826479104",
          tiktok: "https://www.tiktok.com/@ekallnzm",
          posters: ["assets/img/zen (1).webp", "assets/img/zen (2).webp", "assets/img/zen (3).webp"]}
@@ -277,7 +277,7 @@ for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.
         make(body, 'h3', s.name);
         make(body, 'p', s.offer);
         make(body, 'div', s.info);
-        make(body, 'div', 'Discord: ' + s.discord);
+        make(body, 'div', 'Status: ' + s.status, s.status === 'Open' ? 'open' : 'closed');
                 const social = make(body, 'div', '', 'social');
         [[s.discordLink, 'discord', 'Discord'], [s.tiktok, 'tiktok', 'TikTok']].forEach(([url, file, label]) => {
             if (!url) return;

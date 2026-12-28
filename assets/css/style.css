@@ -208,3 +208,6 @@ footer{text-align:center;padding:3rem 1rem}
 .slider .count{position:absolute;bottom:.5rem;right:.5rem;background:#06060dcc;padding:0 .5rem;font-size:.85rem}
 #sv .social{justify-content:flex-start;margin-top:.75rem}
 #sv .social img{width:36px;height:36px}
+
+#sv .open{color:#7ddc9a}
+#sv .closed{color:#e88a8a}
