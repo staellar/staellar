@@ -231,11 +231,15 @@ for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.
 
 
    (() => {
-    const services = [
-        {name: "Finn", offer: "Upgrade · Weapon Build", info: "Price and available times here", discord: "username1",
+        const services = [
+        {name: "CLouD竜", offer: "Upgrade · Weapon Build", info: "Price and available times here", discord: "username1",
+         discordLink: "https://discord.com/users/1239944004364275803",
+         tiktok: "https://www.tiktok.com/@finnn4447",
          posters: ["assets/img/finservice.webp"]},
-        {name: "Member 2", offer: "Weapon builds", info: "Price and available times here", discord: "username2",
-         posters: ["assets/img/zen (1).webp", "assets/img/zen (2).webp","assets/img/zen (3).webp"]}
+        {name: "ZENxu", offer: "Joki · Exploration", info: "Price and available times here", discord: "username2",
+         discordLink: "https://discord.com/users/483264939826479104",
+         tiktok: "https://www.tiktok.com/@ekallnzm",
+         posters: ["assets/img/zen (1).webp", "assets/img/zen (2).webp", "assets/img/zen (3).webp"]}
     ];
     const make = (parent, tag, text = '', cls = '') => {
         const el = document.createElement(tag);
@@ -273,5 +277,16 @@ for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.
         make(body, 'p', s.offer);
         make(body, 'div', s.info);
         make(body, 'div', 'Discord: ' + s.discord);
+                const social = make(body, 'div', '', 'social');
+        [[s.discordLink, 'discord', 'Discord'], [s.tiktok, 'tiktok', 'TikTok']].forEach(([url, file, label]) => {
+            if (!url) return;
+            const a = make(social, 'a');
+            a.href = url;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            const icon = make(a, 'img');
+            icon.src = `assets/logo/${file}.png`;
+            icon.alt = `${s.name} on ${label}`;
+        });
     });
 })();
