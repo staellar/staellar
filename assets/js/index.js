@@ -1,27 +1,28 @@
 
 /* EDIT HERE. photo / image: a data: URI of the picture. link: video URL. */
 const members=[
- {name:"Blacky",role:"Guild leader · DPS",weapons:"Trialedge Spear + Peakwane Spear",photo:"assets/images/paan.jpg"},
- {name:"Sylūs",role:"Vice Master . DPS ",weapons:"Strategic Sword + Heavenquaker Spear",photo:"assets/images/Izzy.PNG"},
- {name:"Seirén",role:"Healer",weapons:"Panacea Fan + Soulshade Umbrella",photo:"assets/images/seiren.jpg"},
- {name:"Qolin",role:"DPS",weapons:"Nameless sword + Nameless spear",photo:"assets/images/Qolin.png"},
-  {name:"LönëScälë",role:"DPS",weapons:"Nameless Sword + Nameless Spear",photo:"assets/images/furo.png"},
-    {name:"naddyx",role:"DPS",weapons:"Nameless sword + Nameless spear",photo:"assets/images/nad.jpg"},
-    {name:"BedulTheGreat",role:"DPS",weapons:"Snowparting Blade + Phalanxbane Blade",photo:"assets/images/muaz.png"},
-    {name:"Ayoiiiichan",role:"DPS + Healer",weapons:"Snowparting blade + phalanxbane blade",photo:"assets/images/ayoi.png"},
+ {name:"Blacky",role:"Guild leader · DPS",weapons:"Trialedge Spear + Peakwane Spear",photo:"assets/img/paan.webp"},
+ {name:"Sylūs",role:"Vice Master . DPS ",weapons:"Strategic Sword + Heavenquaker Spear",photo:"assets/img/Izzy.webp"},
+ {name:"Seirén",role:"Healer",weapons:"Panacea Fan + Soulshade Umbrella",photo:"assets/img/seiren.webp"},
+ {name:"Qolin",role:"DPS",weapons:"Nameless sword + Nameless spear",photo:"assets/img/Qolin.webp"},
+  {name:"LönëScälë",role:"DPS",weapons:"Nameless Sword + Nameless Spear",photo:"assets/img/furo.webp"},
+    {name:"naddyx",role:"DPS",weapons:"Nameless sword + Nameless spear",photo:"assets/img/nad.webp"},
+    {name:"BedulTheGreat",role:"DPS",weapons:"Snowparting Blade + Phalanxbane Blade",photo:"assets/img/muaz.webp"},
+    {name:"Ayoiiiichan",role:"DPS + Healer",weapons:"Snowparting blade + phalanxbane blade",photo:"assets/img/ayoi.webp"},
     {name:"ZENxu",role:"DPS",weapons:"Infernal Twinblades + Mortal Rope Dart",photo:""},
- {name:"RisSukaTouch",role:"DPS",weapons:"Snowparting blade + phalanxbane blade",photo:"assets/images/Ris.png"},
- {name:"Snõwy",role:"Tank",weapons:"Mo blade + Stormbreaker spear",photo:"assets/images/Snow.png"},
-  {name:"Kimdkja",role:"DPS",weapons:"Strategic Sword + Heavenquaker Spear",photo:"assets/images/kim.png"},
- {name:"ariaul",role:"Healer + DPS",weapons:"Panacea Fan + Soulshade Umbrella",photo:"assets/images/ariaul.jpg"},
-  {name:"Lily花",role:"DPS",weapons:"Heavenwill Gauntlets + Skygrasp Rope Dart",photo:"assets/images/lily.jpg"},
-  {name:"Nilam",role:"DPS",weapons:"Nameless Sword + Strategic Sword",photo:"assets/images/nilam.png"},
- {name:"PanglimaHitamEX",role:"DPS",weapons:"Snowparting Blade + Phalanxbane Blade",photo:"assets/images/panglima.png"},
- {name:"NoctisBlade",role:"DPS",weapons:"Heavenwill Gauntlets + Skygrasp Rope Dart",photo:"assets/images/noctis.jpg"},
-  {name:"Zuzureen",role:"DPS",weapons:"Vernal umbrella + Inkwell fan",photo:"assets/images/zuzu.png"},
-  {name:"CLouD竜",role:"DPS",weapons:"Snowparting Blade + Phalanxbane Blade",photo:"assets/images/cloud.jpg"},
-  {name:"Iryaaaa",role:"DPS",weapons:"Snowparting Blade + Phalanxbane Blade",photo:"assets/images/irya.jpg"},
-  {name:"mochimin",role:"Healer",weapons:"Panacea Fan + Soulshade Umbrella",photo:"assets/images/mochimin.png"},
+ {name:"RisSukaTouch",role:"DPS",weapons:"Snowparting blade + phalanxbane blade",photo:"assets/img/Ris.webp"},
+ {name:"Snõwy",role:"Tank",weapons:"Mo blade + Stormbreaker spear",photo:"assets/img/Snow.webp"},
+  {name:"Kimdkja",role:"DPS",weapons:"Strategic Sword + Heavenquaker Spear",photo:"assets/img/kim.webp"},
+ {name:"ariaul",role:"Healer + DPS",weapons:"Panacea Fan + Soulshade Umbrella",photo:"assets/img/ariaul.webp"},
+  {name:"Lily花",role:"DPS",weapons:"Heavenwill Gauntlets + Skygrasp Rope Dart",photo:"assets/img/lily.webp"},
+  {name:"Nilam",role:"DPS",weapons:"Nameless Sword + Strategic Sword",photo:"assets/img/nilam.webp"},
+ {name:"PanglimaHitamEX",role:"DPS",weapons:"Snowparting Blade + Phalanxbane Blade",photo:"assets/img/panglima.webp"},
+ {name:"NoctisBlade",role:"DPS",weapons:"Heavenwill Gauntlets + Skygrasp Rope Dart",photo:"assets/img/noctis.webp"},
+  {name:"Zuzureen",role:"DPS",weapons:"Vernal umbrella + Inkwell fan",photo:"assets/img/zuzu.webp"},
+  {name:"CLouD竜",role:"DPS",weapons:"Snowparting Blade + Phalanxbane Blade",photo:"assets/img/cloud.webp"},
+  {name:"Iryaaaa",role:"DPS",weapons:"Snowparting Blade + Phalanxbane Blade",photo:"assets/img/irya.webp"},
+  {name:"mochimin",role:"Healer",weapons:"Panacea Fan + Soulshade Umbrella",photo:"assets/img/mochimin.webp"},
+   {name:"MY'Six-Nine",role:"DPS",weapons:"Nameless sword + Nameless Spear",photo:"assets/img/IS.webp"},
   {name:"nurshah",role:"DPS",weapons:"Thundercry Blade + Stormbreaker Spear",photo:""}
 ];
 const schedule=[
@@ -35,15 +36,15 @@ const schedule=[
 ];
 
 const gallery=[
-    {title:"Guild group photo",image:"assets/images/IMG_5762.PNG",link:""},
-    {title:"Boss fight highlights",image:"assets/images/IMG_5762.PNG",link:""},
-    {title:"Scenery and fashion shots",image:"assets/images/IMG_5762.PNG",link:""},
-    {title:"Guild group photo",image:"assets/images/IMG_5762.PNG",link:""},
+    {title:"Guild group photo",image:"assets/img/IMG_5762.webp",link:""},
+    {title:"Boss fight highlights",image:"assets/img/IMG_5762.webp",link:""},
+    {title:"Scenery and fashion shots",image:"assets/img/IMG_5762.webp",link:""},
+    {title:"Guild group photo",image:"assets/img/IMG_5762.webp",link:""},
         ];
 /* duo: photo of the pair. a / b: each partner's name and solo photo. */
 const partners=[
- {duo:"assets/images/1 (12).png",a:{name:"Blacky",photo:"assets/images/member1.jpg"},b:{name:"Sylūs",photo:"assets/images/member2.jpg"}},
- {duo:"assets/images/renfin.jpg",a:{name:"Member 3",photo:""},b:{name:"Member 4",photo:""}},
+ {duo:"assets/img/1 (12).webp",a:{name:"Blacky",photo:"assets/images/member1.jpg"},b:{name:"Sylūs",photo:"assets/images/member2.jpg"}},
+ {duo:"assets/img/renfin.webp",a:{name:"Member 3",photo:""},b:{name:"Member 4",photo:""}},
  {duo:"",a:{name:"Member 3",photo:""},b:{name:"Member 4",photo:""}},
  {duo:"",a:{name:"Member 3",photo:""},b:{name:"Member 4",photo:""}},
  {duo:"",a:{name:"Member 3",photo:""},b:{name:"Member 4",photo:""}}
@@ -166,6 +167,7 @@ for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.
         ["BedulTheGreat", 8, 1],
         ["CLouD", 7, 13],
         ["naddyx", 5, 10],
+        ["MY'Six-Nine", 9, 11],
         ["RisSukaTouch", 4, 30]
     ];
     const $ = id => document.getElementById(id);
