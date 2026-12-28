@@ -346,3 +346,18 @@ for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.
 
     load().then(() => $('bmsg').textContent = '').catch(failed);
 })();
+
+(() => {
+    const now = new Date(Date.now() + 8 * 36e5);   // Malaysia time
+    const monday = new Date(now);
+    monday.setUTCDate(now.getUTCDate() - (now.getUTCDay() + 6) % 7);
+    const sunday = new Date(monday);
+    sunday.setUTCDate(monday.getUTCDate() + 6);
+
+    const show = (d, options) => d.toLocaleDateString('en-GB', {timeZone: 'UTC', ...options});
+    const short = {day: 'numeric', month: 'short'};
+    const number = Math.ceil(monday.getUTCDate() / 7);
+
+    document.getElementById('bweek').textContent =
+        `Booking for Week ${number} of ${show(monday, {month: 'long'})} (${show(monday, short)} to ${show(sunday, short)})`;
+})();
