@@ -348,6 +348,18 @@ for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.
 })();
 
 (() => {
+    const list = document.getElementById('bnames');
+    list.replaceChildren();
+    members.forEach(m => {
+        const option = document.createElement('option');
+        option.value = m.name;
+        const plain = m.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        if (plain !== m.name) option.label = plain;
+        list.append(option);
+    });
+})();
+
+(() => {
     const now = new Date(Date.now() + 8 * 36e5);   // Malaysia time
     const monday = new Date(now);
     monday.setUTCDate(now.getUTCDate() - (now.getUTCDay() + 6) % 7);
