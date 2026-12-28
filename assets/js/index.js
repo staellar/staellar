@@ -9,6 +9,7 @@ const members=[
     {name:"naddyx",role:"DPS",weapons:"Nameless sword + Nameless spear",photo:"assets/img/nad.webp"},
     {name:"BedulTheGreat",role:"DPS",weapons:"Snowparting Blade + Phalanxbane Blade",photo:"assets/img/muaz.webp"},
     {name:"Ayoiiiichan",role:"DPS + Healer",weapons:"Snowparting blade + phalanxbane blade",photo:"assets/img/ayoi.webp"},
+    {name:"maiera",role:"DPS",weapons:"Snowparting blade + phalanxbane blade",photo:"assets/img/mai.webp"},
     {name:"ZENxu",role:"DPS",weapons:"Infernal Twinblades + Mortal Rope Dart",photo:""},
  {name:"RisSukaTouch",role:"DPS",weapons:"Snowparting blade + phalanxbane blade",photo:"assets/img/Ris.webp"},
  {name:"Snõwy",role:"Tank",weapons:"Mo blade + Stormbreaker spear",photo:"assets/img/Snow.webp"},
