@@ -233,9 +233,9 @@ for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.
    (() => {
     const services = [
         {name: "Finn", offer: "Upgrade · Weapon Build", info: "Price and available times here", discord: "username1",
-         posters: ["assets/images/finservice.jpg"]},
+         posters: ["assets/img/finservice.webp"]},
         {name: "Member 2", offer: "Weapon builds", info: "Price and available times here", discord: "username2",
-         posters: ["assets/images/zen (1).jpg", "assets/images/zen (2).jpg","assets/images/zen (3).jpg"]}
+         posters: ["assets/img/zen (1).webp", "assets/img/zen (2).webp","assets/img/zen (3).webp"]}
     ];
     const make = (parent, tag, text = '', cls = '') => {
         const el = document.createElement(tag);
