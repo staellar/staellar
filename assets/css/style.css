@@ -211,3 +211,10 @@ footer{text-align:center;padding:3rem 1rem}
 
 #sv .open{color:#7ddc9a}
 #sv .closed{color:#e88a8a}
+
+
+#bform{display:flex;flex-wrap:wrap;gap:.5rem}
+#bform > *{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--cy);padding:.4rem .9rem}
+#bform button{cursor:pointer}
+.slot{background:var(--card);border:1px solid var(--line);padding:1rem}
+.slot b{display:block;color:var(--accent);margin-top:.75rem}

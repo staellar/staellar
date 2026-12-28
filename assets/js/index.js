@@ -1,5 +1,5 @@
 
-/* EDIT HERE. photo / image: a data: URI of the picture. link: video URL. */
+// ----------- // MEMBER LIST SCRIPT // ---------------------- //
 const members=[
  {name:"Blacky",role:"Guild leader · DPS",weapons:"Trialedge Spear + Peakwane Spear",photo:"assets/img/paan.webp"},
  {name:"Sylūs",role:"Vice Master . DPS ",weapons:"Strategic Sword + Heavenquaker Spear",photo:"assets/img/Izzy.webp"},
@@ -26,6 +26,8 @@ const members=[
    {name:"MY'Six-Nine",role:"DPS",weapons:"Nameless sword + Nameless Spear",photo:"assets/img/IS.webp"},
   {name:"nurshah",role:"DPS",weapons:"Thundercry Blade + Stormbreaker Spear",photo:""}
 ];
+
+// ----------- // GUILD SCHEDULE SCRIPT // ---------------------- //
 const schedule=[
 ["Monday","8:30 PM · Guild Party\n9:00 PM · Hero Realm / Guild Hero Realm\n9:00 PM · Breaking Army"],
 ["Tuesday","8:30 PM · Guild Party\n9:00 PM · Exploration maybe"],
@@ -35,6 +37,8 @@ const schedule=[
 ["Saturday","8:30 PM · Guild war / Showdown\n9:00 PM · Guild Party"],
 ["Sunday","8:30 PM · Guild war / Showdown\n9:00 PM · Guild Party"]
 ];
+
+// ----------- // GALLERY SCRIPT // ---------------------- //
 
 const gallery=[
     {title:"Guild group photo",image:"assets/img/IMG_5762.webp",link:""},
@@ -52,6 +56,8 @@ const partners=[
 
 ];
 
+// ----------- // UNIVERSAL SCRIPT // ---------------------- //
+
 const esc=t=>String(t).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
 const pic=(src,alt,cls)=>`<div class="pic ${cls}">${src?`<img src="${esc(src)}" alt="${esc(alt)}">`:"Photo coming soon"}</div>`;
 m.innerHTML=members.map(x=>`<article class="card">${pic(x.photo,x.name,"")}<div class="body"><h3>${esc(x.name)}</h3><p>${esc(x.role)}</p><div>${esc(x.weapons)}</div></div></article>`).join("");
@@ -59,23 +65,6 @@ pt.innerHTML=partners.map(x=>`<article class="card">${pic(x.duo,x.a.name+" and "
 s.innerHTML=schedule.map(r=>`<tr><td><b>${r[0]}</b></td><td>${esc(r[1])}</td></tr>`).join("");
 g.innerHTML=gallery.map(x=>`<article class="card">${pic(x.image,x.title,"wide")}<div class="body">${esc(x.title)}${x.link?` <a href="${esc(x.link)}" target="_blank" rel="noopener">Watch video</a>`:""}</div></article>`).join("");
 for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.style.cssText=`left:${Math.random()*110}%;animation-duration:${7+Math.random()*7}s;animation-delay:-${Math.random()*14}s`;document.querySelector("header").append(p)}
-
-
-
-    // const box = document.getElementById('m');
-    // const hint = document.createElement('p');
-    // hint.className = 'hint';
-    // hint.textContent = 'Scroll for more ↓';
-    // box.after(hint);
-
-    // function updateHint() {
-    //     const more = box.scrollHeight - box.scrollTop - box.clientHeight > 20;
-    //     box.classList.toggle('more', more);
-    //     hint.hidden = !more;
-    // }
-    // box.addEventListener('scroll', updateHint);
-    // new ResizeObserver(updateHint).observe(box);
-    // updateHint();
 
     ['m', 'pt'].forEach(id => {
         const box = document.getElementById(id);
@@ -93,6 +82,8 @@ for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.
         new ResizeObserver(updateHint).observe(box);
         updateHint();
     });
+
+
 
 (() => {
     const search = document.getElementById('search');
@@ -125,6 +116,7 @@ for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.
 })();
 
 
+
 (() => {
     const search = document.getElementById('psearch');
     const list = document.getElementById('pt');
@@ -145,7 +137,7 @@ for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.
     search.dispatchEvent(new Event('input'));
 })();
 
-
+// ----------- // BIRTHDAY SCRIPT // ---------------------- //
 
 (() => {
     // [name, month, day] - put your members here
@@ -217,7 +209,7 @@ for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.
     draw();
 })();
 
-
+// ----------- // GUILD NUMBER COPY SCRIPT // ---------------------- //
     const copyBtn = document.getElementById('copy');
     copyBtn.addEventListener('click', async () => {
         try {
@@ -229,7 +221,7 @@ for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.
         setTimeout(() => copyBtn.textContent = 'Copy', 2000);
     });
 
-
+// ----------- // SERVICE SCRIPT // ---------------------- //
 
    (() => {
         const services = [
@@ -290,4 +282,67 @@ for(let i=0;i<18;i++){const p=document.createElement("i");p.className="petal";p.
             icon.alt = `${s.name} on ${label}`;
         });
     });
+})();
+
+// ----------- // HR BOOKING SCRIPT // ---------------------- //
+
+(() => {
+    const URL_ = 'https://script.google.com/macros/s/AKfycbyrCpRYNEXIqdZvadC-c4oRnnpYYBmi9b1V-PgTC4Nir_uzK_s3wwy9CeVLA2uWXjG4OQ/exec';
+    const $ = id => document.getElementById(id);
+    const make = (parent, tag, text = '') => {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        parent.append(el);
+        return el;
+    };
+    let events;
+
+    function options() {
+        const ev = events[$('btype').value];
+        $('bday').replaceChildren();
+        $('brole').replaceChildren();
+        ev.days.forEach(d => make($('bday'), 'option', d));
+        Object.keys(ev.limits).forEach(r => make($('brole'), 'option', r));
+    }
+
+    async function load() {
+        const data = await (await fetch(URL_)).json();
+        events = data.events;
+        if (!$('btype').options.length) {
+            Object.keys(events).forEach(t => make($('btype'), 'option', t));
+            options();
+        }
+        $('blots').replaceChildren();
+        Object.entries(events).forEach(([type, ev]) => ev.days.forEach(day => {
+            const box = make($('blots'), 'div');
+            box.className = 'slot';
+            make(box, 'h3', type);
+            make(box, 'p', day);
+            Object.entries(ev.limits).forEach(([role, max]) => {
+                const people = data.list.filter(x => x.type === type && x.day === day && x.role === role);
+                make(box, 'b', `${role} ${people.length}/${max}`);
+                make(box, 'p', people.map(x => x.name).join(', ') || 'Open');
+            });
+        }));
+    }
+    const failed = () => $('bmsg').textContent = 'Could not connect. Please refresh and check the list.';
+
+    $('btype').onchange = options;
+    $('bsend').onclick = async () => {
+        if (!members.some(m => m.name === $('bname').value)) {
+            $('bmsg').textContent = 'Please choose your name from the list.';
+            return;
+        }
+        $('bsend').disabled = true;
+        $('bmsg').textContent = 'Booking...';
+        try {
+            const body = JSON.stringify({type: $('btype').value, name: $('bname').value, day: $('bday').value, role: $('brole').value});
+            const result = await (await fetch(URL_, {method: 'POST', body})).json();
+            await load();
+            $('bmsg').textContent = result.error || 'Booked!';
+        } catch { failed(); }
+        $('bsend').disabled = false;
+    };
+
+    load().then(() => $('bmsg').textContent = '').catch(failed);
 })();

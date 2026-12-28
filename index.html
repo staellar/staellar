@@ -11,7 +11,7 @@
     </head>
 <body>
     <header><h1><img class="logo" src="assets/img/banner.webp" alt="Stællar Abyss, Where Winds Meet guild logo"></h1></header>
-    <nav><a href="#members">Members</a><a href="#birthdays">Birthdays</a><a href="#partners">Partners</a><a href="#schedule">Schedule</a><a href="#gallery">Gallery</a></nav>
+    <nav><a href="#members">Members</a><a href="#birthdays">Birthdays</a><a href="#booking">HR/GHR Booking</a><a href="#partners">Partners</a><a href="#schedule">Schedule</a><a href="#gallery">Gallery</a></nav>
         <main>
              <h2 id="schedule">Weekly schedule</h2>
 <p>
@@ -47,6 +47,19 @@
 <input type="search" id="psearch" placeholder="Search partner name" aria-label="Search partnerships by name">
 <div class="grid" id="pt" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))"></div>
 <p id="pnone" hidden>No partnerships found.</p>
+
+<h2 id="booking">Hero Realm booking</h2>
+<div id="bform">
+    <!-- <input id="bname" maxlength="30" placeholder="In-game name" aria-label="In-game name"> -->
+     <input id="bname" list="bnames" placeholder="Type to find your name" aria-label="In-game name" autocomplete="off">
+<datalist id="bnames"></datalist>
+<select id="btype" aria-label="Activity"></select>
+    <select id="bday" aria-label="Day"></select>
+    <select id="brole" aria-label="Role"></select>
+    <button type="button" id="bsend">Book</button>
+</div>
+<p id="bmsg" role="status">Loading bookings...</p>
+<div class="grid" id="blots"></div>
 
 <h2 id="services">Services</h2>
 <div class="grid" id="sv"></div>
